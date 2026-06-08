@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akvaristika - Prodej ryb a potřeb</title>
+    <style>
+        /* CSS STYLY - Vzhled stránky a tmavě modré pozadí */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b192c; /* Tmavě modrá */
+            color: #f1f6f9;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #1e3e62;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #00adb5; /* Tyrkysová */
+        }
+
+        /* Styl pro nákupní košík v záhlaví */
+        .cart-container {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background-color: #00adb5;
+            color: #0b192c;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: background-color 0.2s;
+        }
+
+        .cart-container:hover {
+            background-color: #007a80;
+            color: #ffffff;
+        }
+
+        /* Výsuvné okno s obsahem košíku */
+        .cart-dropdown {
+            display: none;
+            position: absolute;
+            top: 60px;
+            right: 30px;
+            background-color: #1e3e62;
+            border: 2px solid #00adb5;
+            border-radius: 8px;
+            width: 280px;
+            padding: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            z-index: 100;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .cart-dropdown h4 {
+            margin-top: 0;
+            border-bottom: 1px solid #00adb5;
+            padding-bottom: 5px;
+            color: #00adb5;
+        }
+
+        .cart-items-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .cart-items-list li {
+            padding: 6px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #2b4c7e;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 40px;
+            color: #00adb5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .catalog {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: #1e3e62;
+            border-radius: 10px;
+            width: 300px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #ffffff;
+            border-bottom: 2px solid #00adb5;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        /* Styl pro obrázky z internetu */
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .info p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 12px 0;
+        }
+
+        .info strong {
+            color: #00adb5;
+        }
+
+        .product {
+            border: 1px solid #00adb5;
+        }
+
+        .buy-btn {
+            background-color: #00adb5;
+            color: #0b192c;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 15px;
+        }
+
+        .buy-btn:hover {
+            background-color: #007a80;
+            color: #ffffff;
+        }
+
+        .clear-btn {
+            background-color: #ff4a4a;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background-color: #060f1e;
+            font-size: 0.9rem;
+            color: #707b8a;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Akvaristika: Ryby a potřeby pro chov</h1>
+        <p>Vyberte si zdravé rybičky a příslušenství do vašeho akvária</p>
+
+        <div class="cart-container" onclick="toggleCart()">
+            🛒 Košík (<span id="cart-count">0</span>)
+        </div>
+        <div class="cart-dropdown" id="cart-dropdown">
+            <h4>Obsah košíku</h4>
+            <ul class="cart-items-list" id="cart-items-list">
+                <li style="color: #aaa; border: none;">Košík je prázdný</li>
+            </ul>
+            <button class="clear-btn" onclick="vyprazdnitKosik(event)">Vyprázdnit košík</button>
+        </div>
+    </header>
+
+    <main>
+        <h2>Nabídka ryb</h2>
+        <section class="catalog">
+            
+            <div class="card">
+                <h3>Neonka Obecná</h3>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIjyicWKyuAoOhSkiHwbrxT3GGrCa8ks14pOnL4j22Ng&s=10"Neonka Obecná">
+                <div class="info">
+                    <p><strong>Potrava:</strong> Všežravec (vločky, drobná živá/mražená potrava)</p>
+                    <p><strong>pH vody:</strong> 5.0 – 7.0 (mírně kyselá)</p>
+                    <p><strong>Objem vody:</strong> min. 50 litrů (chovat v hejnu)</p>
+                </div>
+                <button class="buy-btn" onclick="koupit('Neonka Obecná')">Koupit</button>
+            </div>
+
+            <div class="card">
+                <h3>Skalár Amazonský</h3>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLXY8XTXHfn-iOkgXj3oqbK9yj_Td5M_hsCabObhX4WQ&s=10"Skalár Amazonský">
+                <div class="info">
+                    <p><strong>Potrava:</strong> Všežravec/Masožravec (mražené patentky, vločky)</p>
+                    <p><strong>pH vody:</strong> 6.0 – 7.5</p>
+                    <p><strong>Objem vody:</strong> min. 100-150 litrů (potřebuje vysoké akvárium)</p>
+                </div>
+                <button class="buy-btn" onclick="koupit('Skalár Amazonský')">Koupit</button>
+            </div>
+
+            <div class="card">
+                <h3>Rasborka Klínová</h3>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTturGlqFt_DkQ0LIiLpmmgSM8UY8ZONu0zzdz6ts_MvA&s=10"Rasborka Klínová">
+                <div class="info">
+                    <p><strong>Potrava:</strong> Všežravec (suché krmivo, drobné korýše)</p>
+                    <p><strong>pH vody:</strong> 6.0 – 7.0</p>
+                    <p><strong>Objem vody:</strong> min. 40 litrů (mírumilovná hejnová ryba)</p>
+                </div>
+                <button class="buy-btn" onclick="koupit('Rasborka Klínová')">Koupit</button>
+            </div>
+
+        </section>
+
+        <h2>Potřeby k chovu</h2>
+        <section class="catalog">
+
+            <div class="card product">
+                <h3>Akvarijní filtr s provzdušňováním</h3>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9pgevk73kfK3xYB7OPsH6aAc0uRSDj7M2mUZyq2tIlw&s=10"Akvarijní filtr">
+                <div class="info">
+                    <p>Zajišťuje biologickou a mechanickou čistotu vody. Klíčový pro udržení správného pH a zdraví ryb.</p>
+                </div>
+                <button class="buy-btn" onclick="koupit('Akvarijní filtr')">Koupit</button>
+            </div>
+
+            <div class="card product">
+                <h3>Prémiové vločkové krmivo (mix)</h3>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJ1x1LYd-6w1WCjuzOaYR5ZiNNN8j3PSaV1Py9Tqcjtg&s=10"Prémiové krmivo">
+                <div class="info">
+                    <p>Kompletní strava pro neonky, skaláry i rasborky. Podporuje vybarvení a imunitu rybiček.</p>
+                </div>
+                <button class="buy-btn" onclick="koupit('Prémiové krmivo')">Koupit</button>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Akvaristický e-shop. Všechna práva vyhrazena.</p>
+    </footer>
+
+    <script>
+        let kosik = [];
+
+        // Funkce pro přidání zboží do košíku
+        function koupit(nazevPolozky) {
+            kosik.push(nazevPolozky); // Přidá položku do pole
+            aktualizovatKosik();      // Hned aktualizuje vzhled košíku na stránce
+            
+            // POZNÁMKA: Řádek s příkazem 'alert' byl smazán, 
+            // takže žádné okno už vyskakovat nebude.
+        }
+
+        // Funkce, která překreslí košík podle aktuálních dat
+        function aktualizovatKosik() {
+            document.getElementById('cart-count').innerText = kosik.length;
+
+            const seznamElement = document.getElementById('cart-items-list');
+            seznamElement.innerHTML = ""; 
+
+            if (kosik.length === 0) {
+                seznamElement.innerHTML = '<li style="color: #aaa; border: none;">Košík je prázdný</li>';
+            } else {
+                kosik.forEach(function(polozka) {
+                    const li = document.createElement('li');
+                    li.innerText = "• " + polozka;
+                    seznamElement.appendChild(li);
+                });
+            }
+        }
+
+        // Funkce pro ukázání / schování okna košíku při kliknutí
+        function toggleCart() {
+            const dropdown = document.getElementById('cart-dropdown');
+            if (dropdown.style.display === "block") {
+                dropdown.style.display = "none";
+            } else {
+                dropdown.style.display = "block";
+            }
+        }
+
+        // Funkce pro vyprázdnění celého košíku
+        function vyprazdnitKosik(event) {
+            event.stopPropagation(); 
+            kosik = [];
+            aktualizovatKosik();
+        }
+    </script>
+</body>
+</html>
