@@ -1,0 +1,106 @@
+/* Základní nastavení a tmavì modré pozadí */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0b192c; /* Tmavì modrá barva */
+    color: #f1f6f9; /* Svìtlý text pro dobrou èitelnost */
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #1e3e62; /* O nìco svìtlejší modrá pro záhlaví */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    margin: 0;
+    color: #00adb5; /* Tyrkysová jako akcent */
+}
+
+h2 {
+    text-align: center;
+    margin-top: 40px;
+    color: #00adb5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Flexbox katalog pro uspoøádání karet vedle sebe */
+.catalog {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Styl pro jednotlivé karty */
+.card {
+    background-color: #1e3e62;
+    border-radius: 10px;
+    width: 300px;
+    padding: 20px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Jemný efekt nadzvednutí pøi najetí myší */
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #ffffff;
+    border-bottom: 2px solid #00adb5;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.info p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 12px 0;
+}
+
+.info strong {
+    color: #00adb5;
+}
+
+/* Odlišení karet s potøebami */
+.product {
+    border: 1px solid #00adb5;
+}
+
+/* Tlaèítko Koupit */
+.buy-btn {
+    background-color: #00adb5;
+    color: #0b192c;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 15px;
+}
+
+.buy-btn:hover {
+    background-color: #007a80;
+    color: #ffffff;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    background-color: #060f1e;
+    font-size: 0.9rem;
+    color: #707b8a;
+}
